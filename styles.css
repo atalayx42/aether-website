@@ -1,0 +1,704 @@
+@font-face {
+  font-family: "D-DIN";
+  src: url("fonts/D-DIN.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "D-DIN";
+  src: url("fonts/D-DIN-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #000;
+  --ink: #fff;
+  --muted: rgba(255, 255, 255, 0.72);
+  --sans: "SF Pro Display", "SF Pro Text", "SF Pro", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.backdrop video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.7) translateY(-16%);
+  transform-origin: 50% 50%;
+  filter: grayscale(1) contrast(1.12) brightness(0.84);
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.06) 28%, rgba(0, 0, 0, 0.72) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18), transparent 46%);
+}
+
+.top,
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 52px;
+  padding: 36px 28px 18px 56px;
+  background: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.logo {
+  display: block;
+  height: 22px;
+  width: auto;
+  opacity: 0.86;
+  filter: drop-shadow(0 1px 10px rgba(0, 0, 0, 0.8));
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+  flex-wrap: wrap;
+}
+
+.menu-item {
+  position: relative;
+  padding-bottom: 18px;
+  margin-bottom: -18px;
+}
+
+.menu-label,
+.dropdown a,
+.dropdown span {
+  color: var(--ink);
+  font-family: "D-DIN", var(--sans);
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.menu-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  opacity: 0.78;
+  cursor: pointer;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+}
+
+.chevron {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  transform: translateY(1px);
+}
+
+.dropdown {
+  display: flex;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 0 0;
+  background: none;
+  border: none;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease,
+    visibility 0.45s ease;
+}
+
+.dropdown a,
+.dropdown span {
+  font-size: 0.78rem;
+  opacity: 0.86;
+  white-space: nowrap;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+  text-decoration: none;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+}
+
+.menu-item:hover .dropdown,
+.menu-item:focus-within .dropdown,
+.menu-item.open .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 0 48px 72px;
+  text-align: left;
+}
+
+.kicker {
+  margin: 0 0 10px;
+  color: var(--muted);
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.lead {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+}
+
+.fiction-note {
+  margin: 18px 0 0;
+  color: rgba(255, 255, 255, 0.48);
+  font-family: "D-DIN", var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.interstellar-page .backdrop video {
+  transform: none;
+  filter: grayscale(1) contrast(1.08) brightness(0.72);
+}
+
+.planet-page .backdrop video {
+  transform: none;
+  filter: none;
+}
+
+.interstellar-hero,
+.planet-hero {
+  align-items: center;
+  text-align: center;
+  padding-bottom: 88px;
+}
+
+.interstellar-hero .program-title,
+.planet-hero .program-title {
+  white-space: nowrap;
+}
+
+.interstellar-hero .program-lead {
+  max-width: 42ch;
+}
+
+@media (max-width: 900px) {
+  .top {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 26px 20px 16px 32px;
+  }
+
+  .backdrop video {
+    transform: scale(1.45) translateY(-12%);
+  }
+
+  .dropdown {
+    left: 0;
+    right: auto;
+    gap: 14px;
+  }
+
+  nav {
+    gap: 14px 22px;
+  }
+
+  .hero {
+    padding: 0 24px 48px;
+  }
+}
+
+html:has(body.program-page),
+html:has(body.interstellar-page),
+html:has(body.planet-page) {
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body.program-page,
+body.interstellar-page,
+body.planet-page {
+  height: auto;
+  overflow: visible;
+}
+
+.program-page .backdrop {
+  background: #000;
+}
+
+.program-video {
+  position: relative;
+  z-index: 2;
+  height: 260vh;
+  background: #000;
+}
+
+.program-video-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.program-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+
+.program-architecture {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+.program-architecture img {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  object-fit: contain;
+  background: #000;
+}
+
+.interstellar-voyage {
+  position: relative;
+  z-index: 2;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+}
+
+.interstellar-voyage video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.interstellar-voyage-copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 120px 32px 88px;
+  text-align: center;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.78));
+}
+
+.interstellar-voyage-copy p {
+  max-width: 38ch;
+  margin: 0 auto;
+  color: #fff;
+  font-family: "D-DIN", var(--sans);
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.45;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.9);
+}
+
+.interstellar-voyage-copy p + p {
+  margin-top: 10px;
+}
+
+.interstellar-span {
+  position: relative;
+  z-index: 2;
+  min-height: 46vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px 64px;
+  text-align: center;
+  background: #000;
+}
+
+.voyage-years,
+.voyage-note,
+.voyage-plan {
+  margin: 0 auto;
+  color: #fff;
+  font-family: "D-DIN", var(--sans);
+}
+
+.voyage-years {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+.voyage-note {
+  max-width: 62ch;
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: clamp(0.82rem, 1.2vw, 0.98rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.45;
+}
+
+.voyage-plan {
+  max-width: 42ch;
+  margin-top: 16px;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+}
+
+.planet-city {
+  position: relative;
+  z-index: 2;
+  min-height: 72vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 32px 88px;
+  text-align: center;
+  background: #000;
+}
+
+.planet-city-copy,
+.planet-city-ask,
+.planet-city-close {
+  margin: 0 auto;
+  color: #fff;
+  font-family: "D-DIN", var(--sans);
+}
+
+.planet-city-copy {
+  max-width: 58ch;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: clamp(0.95rem, 1.4vw, 1.12rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.55;
+}
+
+.planet-city-ask {
+  margin-top: 18px;
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.planet-city-ask + .planet-city-ask {
+  margin-top: 8px;
+}
+
+.planet-city-close {
+  margin-top: 16px;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+.program-stats {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12vh;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: clamp(28px, 6vw, 88px);
+  padding: 0 32px;
+  pointer-events: none;
+}
+
+.stat {
+  min-width: 0;
+  color: #fff;
+  font-family: "D-DIN", var(--sans);
+  text-align: center;
+  opacity: var(--reveal, 0);
+  transform: translateY(calc((1 - var(--reveal, 0)) * 28px));
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
+}
+
+.stat strong {
+  display: block;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+.stat span {
+  display: block;
+  margin-top: 10px;
+  font-size: clamp(0.78rem, 1.2vw, 0.98rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  opacity: 0.82;
+}
+
+.program-photo {
+  position: absolute;
+  right: -2%;
+  bottom: -34%;
+  width: min(68vw, 860px);
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.06) brightness(1.02);
+}
+
+.program-main {
+  min-height: 100vh;
+}
+
+.program-copy {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 108px 32px 64px;
+  text-align: center;
+}
+
+.program-title {
+  margin: 0;
+  font-family: "D-DIN", var(--sans);
+  font-size: clamp(2.1rem, 4.6vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  white-space: nowrap;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
+}
+
+.program-lead {
+  margin: 18px 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: "D-DIN", var(--sans);
+  font-size: clamp(0.95rem, 1.5vw, 1.12rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.9);
+}
+
+.program-lead span {
+  display: block;
+}
+
+.program-page .top,
+.program-page .program-photo {
+  animation: program-fade 0.95s ease both;
+}
+
+.program-page .program-photo {
+  animation-name: asteroid-enter;
+  animation-delay: 0.12s;
+}
+
+.program-page .program-title {
+  animation: program-fade 0.95s ease both;
+  animation-delay: 0.18s;
+}
+
+.program-page .program-lead {
+  animation: program-drop 0.95s ease both;
+  animation-delay: 0.32s;
+}
+
+@keyframes program-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes program-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes asteroid-enter {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .program-photo {
+    right: -8%;
+    bottom: 2%;
+    width: 112vw;
+  }
+
+  .program-copy {
+    justify-content: flex-start;
+    padding: 148px 24px 320px;
+  }
+
+  .program-title {
+    font-size: clamp(1.15rem, 5.4vw, 1.7rem);
+  }
+
+  .program-lead {
+    font-size: 0.92rem;
+  }
+
+  .program-lead span {
+    white-space: nowrap;
+  }
+
+  .program-stats {
+    bottom: 8vh;
+    gap: 14px;
+    padding: 0 12px;
+  }
+
+  .stat strong {
+    font-size: 1.35rem;
+  }
+
+  .stat span {
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+  }
+
+  .interstellar-voyage-copy {
+    padding: 96px 24px 56px;
+  }
+
+  .interstellar-span {
+    min-height: 42vh;
+    padding: 36px 22px 48px;
+  }
+
+  .voyage-years {
+    font-size: 1.7rem;
+  }
+
+  .voyage-note,
+  .voyage-plan {
+    font-size: 0.9rem;
+  }
+
+  .planet-city {
+    min-height: 0;
+    padding: 48px 22px 56px;
+  }
+
+  .planet-city-copy {
+    font-size: 0.92rem;
+  }
+
+  .planet-city-ask {
+    font-size: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop video,
+  .interstellar-voyage video {
+    display: none;
+  }
+
+  .dropdown {
+    transition: none;
+  }
+
+  .program-page .top,
+  .program-page .program-photo,
+  .program-page .program-title,
+  .program-page .program-lead {
+    animation: none;
+  }
+}

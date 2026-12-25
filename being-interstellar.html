@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Being Interstellar · Aether</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="interstellar-page">
+    <div class="backdrop" aria-hidden="true">
+      <video id="programVideo" autoplay muted loop playsinline preload="auto">
+        <source src="interstellar.mp4" type="video/mp4" />
+      </video>
+      <div class="veil"></div>
+    </div>
+
+    <header class="top">
+      <div class="brand">
+        <a class="logo-link" href="index.html">
+          <img class="logo" src="aether-logo.png" alt="Aether" />
+        </a>
+      </div>
+      <nav lang="en" aria-label="Main menu">
+        <div class="menu-item" id="missionsMenu">
+          <span class="menu-label" tabindex="0">MISSIONS <span class="chevron" aria-hidden="true"></span></span>
+          <div class="dropdown">
+            <a href="asteroid-mining-program.html">ASTEROID MINING PROGRAM</a>
+            <a href="planet-mining-program.html">PLANET MINING PROGRAM</a>
+            <a href="being-interstellar.html">BEING INTERSTELLAR</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero interstellar-hero">
+        <h1 class="program-title">Interstellar colonization?</h1>
+        <p class="program-lead">Based on Von Neumann probes, we open the gates of the stars.</p>
+      </section>
+      <section class="program-architecture">
+        <img src="interstellar-architecture.png" alt="System architecture: how interstellar colonization works" />
+      </section>
+      <section class="interstellar-voyage">
+        <video id="voyageVideo" autoplay muted loop playsinline preload="auto">
+          <source src="galaxy-colonization.mp4" type="video/mp4" />
+        </video>
+        <div class="interstellar-voyage-copy">
+          <p>Our system will reach a star, replicate itself, and travel to another star system.</p>
+          <p>It will repeat this, and colonize the entire galaxy.</p>
+        </div>
+      </section>
+      <section class="interstellar-span">
+        <p class="voyage-years">~100,000 years</p>
+        <p class="voyage-note">Colonization of the majority of the Milky Way (assuming the use of Von Neumann probes, a speed of 0.1c, and an average replication time of 100 years per star system)</p>
+        <p class="voyage-plan">Our future plan: as humanity, we are ready to fill the entire universe.</p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

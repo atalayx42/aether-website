@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Asteroid Mining Program · Aether</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="program-page">
+    <div class="backdrop" aria-hidden="true">
+      <img class="program-photo" src="asteroid-photo.jpg" alt="" />
+    </div>
+
+    <header class="top">
+      <div class="brand">
+        <a class="logo-link" href="index.html">
+          <img class="logo" src="aether-logo.png" alt="Aether" />
+        </a>
+      </div>
+      <nav lang="en" aria-label="Ana menü">
+        <div class="menu-item" id="missionsMenu">
+          <span class="menu-label" tabindex="0">MISSIONS <span class="chevron" aria-hidden="true"></span></span>
+          <div class="dropdown">
+            <a href="asteroid-mining-program.html">ASTEROID MINING PROGRAM</a>
+            <a href="planet-mining-program.html">PLANET MINING PROGRAM</a>
+            <a href="being-interstellar.html">BEING INTERSTELLAR</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="program-main">
+      <div class="program-copy">
+        <h1 class="program-title">Asteroid Mining Program</h1>
+        <p class="program-lead">
+          <span>The first program to reach asteroids, mine, and return</span>
+          <span>resources to the world market.</span>
+        </p>
+      </div>
+      <section class="program-video">
+        <div class="program-video-pin">
+          <video id="programVideo" autoplay muted loop playsinline preload="auto">
+            <source src="HTFiq.mp4" type="video/mp4" />
+          </video>
+          <div class="program-stats" id="programStats">
+            <div class="stat">
+              <strong>$187M</strong>
+              <span>Total Funding</span>
+            </div>
+            <div class="stat">
+              <strong>$920M</strong>
+              <span>Company Valuation</span>
+            </div>
+            <div class="stat">
+              <strong>2029</strong>
+              <span>First Commercial Revenue Target</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="program-architecture">
+        <img src="system-architecture.png" alt="System architecture: how asteroid mining works" />
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

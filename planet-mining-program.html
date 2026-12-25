@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Planet Mining Program · Aether</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="planet-page">
+    <div class="backdrop" aria-hidden="true">
+      <video id="programVideo" autoplay muted loop playsinline preload="auto">
+        <source src="planet-mining.mp4" type="video/mp4" />
+      </video>
+      <div class="veil"></div>
+    </div>
+
+    <header class="top">
+      <div class="brand">
+        <a class="logo-link" href="index.html">
+          <img class="logo" src="aether-logo.png" alt="Aether" />
+        </a>
+      </div>
+      <nav lang="en" aria-label="Main menu">
+        <div class="menu-item" id="missionsMenu">
+          <span class="menu-label" tabindex="0">MISSIONS <span class="chevron" aria-hidden="true"></span></span>
+          <div class="dropdown">
+            <a href="asteroid-mining-program.html">ASTEROID MINING PROGRAM</a>
+            <a href="planet-mining-program.html">PLANET MINING PROGRAM</a>
+            <a href="being-interstellar.html">BEING INTERSTELLAR</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero planet-hero">
+        <h1 class="program-title">Planet Mining Program</h1>
+      </section>
+      <section class="program-architecture">
+        <img src="planet-architecture.png" alt="System architecture: how planet mining works" />
+      </section>
+      <section class="planet-city">
+        <p class="planet-city-copy">AETHER establishes industry on new planets through its mining operations and encourages human colonization. Miners, industrialists, and engineers leave Earth to build that industry, creating substantial economic value. As that value grows, infrastructure, services, entertainment, and tourism arrive with it. The result is a fully formed city — not a planned one, but a city that forms itself.</p>
+        <p class="planet-city-ask">A McDonald's franchise on Mars?</p>
+        <p class="planet-city-close">You can open one too.</p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
